@@ -1,0 +1,16 @@
+<!doctype html><canvas id="c" width="1280" height="720"></canvas>
+<script src="../../extension/bridge.js"></script>
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+let t = 0;
+setInterval(() => {
+  t++;
+  ctx.fillStyle = '#d62839'; ctx.fillRect(0, 0, 640, 720); ctx.fillStyle = '#1b6ff0'; ctx.fillRect(640, 0, 640, 720);
+  ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, 560, 1280, 160);
+  ctx.fillStyle = '#fff'; ctx.fillRect((t * 8) % 1200, 300, 80, 80);
+}, 33);
+const bridge = new OverlayBridge({ wsUrl: 'ws://127.0.0.1:47615', monitorLocalAudio: false,
+  onStatus: (s) => console.log('bridge status', s) });
+bridge.start(c.captureStream(30));
+setTimeout(() => bridge.setRect({ vp: { w: 1280, h: 720 }, rect: { x: 0, y: 0, w: 1280, h: 720 } }), 1500);
+</script>
